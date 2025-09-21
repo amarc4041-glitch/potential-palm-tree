@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spin Wheel Game</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+  background-color: #bfdbfe; /* light blue */
+  text-align: center;
+  padding: 20px;
+}
+.wheel {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 8px solid #4ade80;
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+  transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.slice {
+  width: 50%;
+  height: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+  border: 1px solid #000;
+  text-align: right;
+  padding-right: 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.slice:nth-child(1){ background-color: #f87171; }
+.slice:nth-child(2){ background-color: #fb923c; }
+.slice:nth-child(3){ background-color: #facc15; }
+.slice:nth-child(4){ background-color: #34d399; }
+.slice:nth-child(5){ background-color: #60a5fa; }
+.slice:nth-child(6){ background-color: #a78bfa; }
+.pointer {
+  width: 0; 
+  height: 0; 
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 30px solid #ef4444;
+  margin: auto;
+  position: relative;
+  top: -20px;
+}
+.button {
+  background-color: #16a34a;
+  color: white;
+  padding: 14px 28px;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: transform 0.2s, background-color 0.2s;
+}
+.button:hover {
+  transform: scale(1.1);
+  background-color: #22c55e;
+}
+.button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+</style>
+</head>
+<body>
+<h1 class="text-3xl font-bold mb-6">Spin & Win 500+ Chance!</h1>
+
+<div id="channels" class="mb-6">
+  <h2 class="font-semibold mb-4 text-lg">Join these channels first:</h2>
+  <div id="channelList" class="flex flex-col items-center gap-3">
+    <!-- Channels will appear here -->
+  </div>
+</div>
+
+<div class="pointer"></div>
+<div class="wheel" id="wheel">
+  <div class="slice" style="transform: rotate(0deg)">₹200</div>
+  <div class="slice" style="transform: rotate(60deg)">₹300</div>
+  <div class="slice" style="transform: rotate(120deg)">₹18</div>
+  <div class="slice" style="transform: rotate(180deg)">₹789</div>
+  <div class="slice" style="transform: rotate(240deg)">₹36</div>
+  <div class="slice" style="transform: rotate(300deg)">₹0</div>
+</div>
+
+<button id="spinButton" class="button mt-6" disabled>Spin Now</button>
+
+<p id="result" class="mt-4 font-bold text-xl text-red-600"></p>
+
+<script>
+const channels = [
+  {title: "Channel 1", link: "https://t.me/channel1"},
+  {title: "Channel 2", link: "https://t.me/channel2"},
+  {title: "Channel 3", link: "https://t.me/channel3"}
+];
+
+const channelList = document.getElementById('channelList');
+const spinButton = document.getElementById('spinButton');
+const wheel = document.getElementById('wheel');
+const result = document.getElementById('result');
+
+// Show channels
+channels.forEach((ch, idx) => {
+  const btn = document.createElement('button');
+  btn.textContent = `Join ${ch.title}`;
+  btn.className = 'button';
+  btn.onclick = () => {
+    window.open(ch.link, '_blank');
+    btn.disabled = true;
+    checkAllJoined();
+  };
+  channelList.appendChild(btn);
+});
+
+function checkAllJoined() {
+  const allJoined = Array.from(channelList.children).every(b => b.disabled);
+  if (allJoined) {
+    spinButton.disabled = false;
+  }
+}
+
+// Spin logic
+spinButton.addEventListener('click', () => {
+  spinButton.disabled = true;
+  result.textContent = '';
+
+  // Spin 500+ chance simulation
+  const spins = Math.floor(Math.random() * 360) + 1440; // 4+ spins for effect
+  wheel.style.transform = `rotate(${spins}deg)`;
+
+  setTimeout(() => {
+    result.textContent = "Better luck next time!";
+    spinButton.disabled = false;
+  }, 4000); // Match animation duration
+});
+</script>
+</body>
+  </html>
